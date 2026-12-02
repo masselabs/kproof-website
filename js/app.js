@@ -86,6 +86,8 @@ const translations = {
     "operator": "개발 및 운영:",
     "support": "제품 지원",
     "policy": "개인정보처리방침",
+    "policyHref": "privacy/",
+    "termsHref": "terms/",
     "terms": "이용약관",
     "official": "모바일 신분증 공식 안내",
     "footerNav": "서비스 관련 링크",
@@ -302,6 +304,8 @@ const translations = {
     "operator": "Developed and operated by",
     "support": "Product support",
     "policy": "Privacy policy",
+    "policyHref": "privacy/en/",
+    "termsHref": "terms/en/",
     "terms": "Terms of service",
     "official": "Official Korean Mobile ID website",
     "footerNav": "Service links",
@@ -460,6 +464,7 @@ function setLanguage(next, announce = false) {
       element.append(document.createTextNode(line));
     });
   });
+  document.querySelectorAll("[data-i18n-href]").forEach(element => element.setAttribute("href", copy[element.dataset.i18nHref]));
   document.querySelectorAll("[data-i18n-alt]").forEach(element => element.alt = copy[element.dataset.i18nAlt]);
   document.querySelectorAll("[data-i18n-aria]").forEach(element => element.setAttribute("aria-label", copy[element.dataset.i18nAria]));
   document.querySelectorAll("[data-lang]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === language)));

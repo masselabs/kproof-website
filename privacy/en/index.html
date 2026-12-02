@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>KProof Privacy Policy</title>
+  <meta name="description" content="What personal information the KProof app, proof server and website process, and how.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/legal.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HQS5GPV9JL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HQS5GPV9JL');
+</script>
+</head>
+<body>
+<header class="legal-header">
+  <div class="row">
+    <a href="../../index.html" aria-label="KProof home"><img src="../../assets/logo.svg" width="789" height="144" alt="KProof"></a>
+    <nav aria-label="Legal"><a href="./" aria-current="page">Privacy</a><a href="../../terms/en/">Terms</a><a href="../" hreflang="ko" lang="ko">한국어</a></nav>
+  </div>
+</header>
+<main id="main">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective December 2, 2026</p>
+
+  <p>Masse Labs Inc. ("the Company") operates the KProof app, the KProof proof server and the website koreanproof.com (together, "the Service"). We comply with the Personal Information Protection Act of the Republic of Korea and related laws, and process personal information as described below. This English version is provided for convenience; if it differs from the <a href="../" hreflang="ko">Korean version</a>, the Korean version prevails.</p>
+
+  <section class="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">Summary</h2>
+    <ul>
+      <li>Your mobile ID information is decrypted and stored <strong>only on your phone</strong>. Our servers do not receive or store it.</li>
+      <li>Services receive a <strong>zero-knowledge proof of only the condition they need</strong> (for example, "19 or older"), not your ID.</li>
+      <li>When we check that one person takes part only once, the connecting information (CI) and other results from the identity verification provider are used <strong>only in server memory to compute a duplicate-prevention value and are deleted immediately</strong>. We do not store them.</li>
+      <li>We do not sell your personal information or use it for advertising.</li>
+    </ul>
+  </section>
+
+  <nav aria-label="Contents">
+    <ol class="toc">
+      <li><a href="#purpose">Purposes</a></li>
+      <li><a href="#items">What we process and how</a></li>
+      <li><a href="#retention">Retention and deletion</a></li>
+      <li><a href="#provision">Third parties and proof delivery</a></li>
+      <li><a href="#entrust">Processors</a></li>
+      <li><a href="#overseas">Transfers abroad</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#security">Security measures</a></li>
+      <li><a href="#cookies">Cookies</a></li>
+      <li><a href="#children">Children under 14</a></li>
+      <li><a href="#officer">Privacy officer</a></li>
+      <li><a href="#remedy">Remedies</a></li>
+      <li><a href="#changes">Changes</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="purpose">Article 1 Purposes of processing</h2>
+  <ol>
+    <li><strong>Importing your mobile ID:</strong> to keep the ID information you submit from the mobile ID app safely on your phone</li>
+    <li><strong>Proving conditions:</strong> to turn the condition a service asks for (age, region of residence and so on) into a zero-knowledge proof and deliver it</li>
+    <li><strong>One person, one participation:</strong> to compute a duplicate-prevention value so that one person takes part in a service only once</li>
+    <li><strong>Preventing abuse:</strong> to confirm that requests come from an unmodified KProof app on a real device</li>
+    <li><strong>Operations and support:</strong> to handle outages, security checks, inquiries and complaints</li>
+    <li><strong>Improving the website:</strong> to measure website visits</li>
+  </ol>
+
+  <h2 id="items">Article 2 What we process and how</h2>
+
+  <h3>1. Importing your mobile ID</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>The ID information you agree to submit: name, date of birth, sex, ID type and issuance details, address (optional), photo (optional), and the mobile ID wallet identifier (DID)</td></tr>
+    <tr><th>Source</th><td>The mobile ID app you open yourself (the Korean government mobile ID system)</td></tr>
+    <tr><th>How</th><td>The mobile ID app sends the information encrypted. Our server receives <strong>only the key part</strong>, re-locks it so that only your phone can open it, and sends it back. The body containing your personal information is decrypted <strong>only on your phone</strong>.</td></tr>
+    <tr><th>Where it is kept</th><td>Your phone's secure storage (iOS Keychain, Android Keystore), opened only with biometrics or your device passcode. It is not stored on our servers.</td></tr>
+  </table></div>
+
+  <h3>2. One person, one participation (identity verification)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>Connecting information (CI), duplicate-signup information (DI), name, date of birth, sex, domestic/foreign status</td></tr>
+    <tr><th>Source</th><td>The result of the identity verification you complete yourself with a licensed identity verification provider</td></tr>
+    <tr><th>How</th><td>Our server decrypts the result only in memory, checks that the name and date of birth match the imported ID, and computes a <strong>per-service duplicate-prevention value</strong> from which the CI cannot be recovered. The received information is then <strong>deleted immediately</strong> and is not written to any database or log.</td></tr>
+    <tr><th>Legal basis</th><td>Your consent, and use of connecting information under the Act on Promotion of Information and Communications Network Utilization and Information Protection (only within the purpose for which it was provided)</td></tr>
+  </table></div>
+
+  <h3>3. Creating and delivering proofs</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>Proof results (for example, "19 or older" or whether a region condition is met), per-service duplicate-prevention values, proof request numbers</td></tr>
+    <tr><th>How</th><td>Proofs are created on your phone. When you approve, they are delivered through our relay server to the service that asked. The relay keeps the request status for 10 minutes and the proof for 5 minutes only, and keeps a per-request completion marker (containing no personal information) for 7 days so the same request is not processed twice.</td></tr>
+  </table></div>
+
+  <h3>4. Device integrity checks</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>The device public key and counter used for app integrity checks, and the app environment (the operating system's app attestation result)</td></tr>
+    <tr><th>How</th><td>Used only to confirm that a request comes from an unmodified KProof app. This information alone does not identify you.</td></tr>
+  </table></div>
+
+  <h3>5. Service logs</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>Server access records (time, partially masked IP address, request result)</td></tr>
+    <tr><th>How</th><td>Used for incident response and security checks. IP addresses are recorded with part of the address masked.</td></tr>
+  </table></div>
+
+  <h3>6. Website visits</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>Cookie identifiers, pages visited and time, browser and device type, country</td></tr>
+    <tr><th>How</th><td>Collected automatically by our visit statistics tool (Google Analytics). Article 9 explains how to refuse.</td></tr>
+  </table></div>
+
+  <h3>7. Inquiries</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Items</th><td>Email address, name (if given), contents of the inquiry</td></tr>
+    <tr><th>How</th><td>Used to answer inquiries you send by email and to record how they were handled.</td></tr>
+  </table></div>
+  <p class="note">We do not collect resident registration numbers.</p>
+
+  <h2 id="retention">Article 3 Retention and deletion</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Information</th><th>Retention</th></tr></thead>
+    <tbody>
+      <tr><td>ID information stored on your phone</td><td>Until you delete it in the app or uninstall the app (not kept on our servers)</td></tr>
+      <tr><td>Identity verification result (CI and others)</td><td>Not kept; deleted as soon as the duplicate-prevention value is computed</td></tr>
+      <tr><td>Proof request status and proofs</td><td>Status 10 minutes, proof 5 minutes, completion marker 7 days</td></tr>
+      <tr><td>Device integrity information</td><td>400 days from the last check</td></tr>
+      <tr><td>Server access records</td><td>30 days</td></tr>
+      <tr><td>Website visit records</td><td>According to the Google Analytics data retention setting</td></tr>
+      <tr><td>Inquiry records</td><td>1 year after the inquiry is resolved</td></tr>
+      <tr><td>Mobile ID verification history</td><td>In a form without personal information (transaction number, time, result), for the period set by the mobile ID system's terms of use</td></tr>
+    </tbody>
+  </table></div>
+  <p>Information whose retention period has ended or whose purpose has been fulfilled is destroyed without delay: electronic files by a method that makes recovery impossible, paper by shredding or incineration. Where another law requires retention, the information is kept separately for that period.</p>
+
+  <h2 id="provision">Article 4 Third parties and proof delivery</h2>
+  <ol>
+    <li>We do not provide your personal information to third parties, except where a law specifically requires it or an investigative authority requests it under legal procedures.</li>
+    <li>A proof you approve is delivered, at your request, to the service that asked for it. What is delivered is the proof result and a per-service duplicate-prevention value; your name, date of birth, address and other ID details are not. How that service handles the proof is governed by its own privacy policy.</li>
+    <li>If a service verifies the proof in a smart contract on a blockchain (GIWA Chain), the proof and the per-service duplicate-prevention value may be recorded on the blockchain. <strong>Blockchain records are public and cannot be deleted or changed by anyone, including us.</strong> They contain no ID details, and because duplicate-prevention values differ per service, records from different services cannot be linked.</li>
+  </ol>
+
+  <h2 id="entrust">Article 5 Processors</h2>
+  <p>We entrust the following processing to these companies. Our contracts prohibit processing outside the entrusted work and require security measures, restrict sub-processing and set liability, and we supervise the processors.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Processor</th><th>Entrusted work</th></tr></thead>
+    <tbody>
+      <tr><td>Viva Republica Inc. (Toss)</td><td>Identity verification (one person, one participation)</td></tr>
+      <tr><td>NexoneSoft Inc.</td><td>Relay of the identity verification service</td></tr>
+      <tr><td>Google LLC (Google Cloud, Seoul region)</td><td>Running the proof and relay servers and keeping access records</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="overseas">Article 6 Transfers abroad</h2>
+  <p>For website visit statistics, personal information is transferred abroad as follows. You can prevent the transfer by refusing cookies (Article 9).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Recipient</th><td>Google LLC (privacy contact: <a href="https://support.google.com/policies/contact/general_privacy_form" rel="noopener">Google privacy form</a>)</td></tr>
+    <tr><th>Countries</th><td>The United States and other countries where Google operates data centers</td></tr>
+    <tr><th>Items</th><td>The website visit information in Article 2, item 6</td></tr>
+    <tr><th>When and how</th><td>Sent over the network when you visit the website</td></tr>
+    <tr><th>Purpose and retention</th><td>Website visit statistics / as in Article 3</td></tr>
+  </table></div>
+  <p class="note">Information handled by the KProof app and proof server is processed in Korea (Seoul region).</p>
+
+  <h2 id="rights">Article 7 Your rights</h2>
+  <ol>
+    <li>You may at any time ask to access, correct or delete your personal information, to stop its processing, or withdraw consent.</li>
+    <li>We cannot see the ID information stored on your phone, so you manage it yourself. Delete it at any time with <strong>Settings → Delete all</strong> in the KProof app, or by uninstalling the app.</li>
+    <li>For other requests, contact us at the address in Article 11 and we will act without delay. A representative may make the request on your behalf with a power of attorney.</li>
+    <li>Blockchain records under Article 4(3) cannot technically be deleted. We designed the Service so that these records contain nothing that identifies you.</li>
+  </ol>
+
+  <h2 id="security">Article 8 Security measures</h2>
+  <ul>
+    <li><strong>Designed not to collect:</strong> ID information is decrypted only on your phone, and identity verification results are not stored.</li>
+    <li><strong>Encryption:</strong> ID information on your phone is encrypted in the operating system's secure storage, and all communication is encrypted with TLS.</li>
+    <li><strong>Access control:</strong> server secrets are kept in a dedicated secret manager, and operator access is kept to a minimum.</li>
+    <li><strong>Minimal logs:</strong> server logs contain no personal information, and IP addresses are masked.</li>
+    <li><strong>App integrity checks:</strong> requests from modified apps or non-genuine devices are refused.</li>
+    <li><strong>Internal controls:</strong> the number of staff handling personal information is kept to a minimum and they are trained regularly.</li>
+  </ul>
+
+  <h2 id="cookies">Article 9 Cookies</h2>
+  <ol>
+    <li>The website (koreanproof.com) uses cookies for visit statistics. The KProof app uses no visit statistics or advertising trackers.</li>
+    <li>You can refuse cookies in your browser settings, for example Chrome: Settings → Privacy and security → Third-party cookies; Safari: Settings → Privacy → Block all cookies. Refusing cookies does not affect your use of the website.</li>
+  </ol>
+
+  <h2 id="children">Article 10 Children under 14</h2>
+  <p>The Service is for people who hold a Korean mobile ID. We do not process personal information of children under 14.</p>
+
+  <h2 id="officer">Article 11 Privacy officer</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Privacy officer</th><td>Sooyoung Hyun (CEO)</td></tr>
+    <tr><th>Contact</th><td><a href="mailto:support@masselabs.com">support@masselabs.com</a></td></tr>
+  </table></div>
+  <p>Requests for access, inquiries, complaints and requests for relief can be sent to the contact above, and we will respond without delay.</p>
+
+  <h2 id="remedy">Article 12 Remedies</h2>
+  <p>For reports or advice about privacy infringement, you can contact the following Korean bodies.</p>
+  <ul>
+    <li>Personal Information Infringement Report Center (KISA): 118, <a href="https://privacy.kisa.or.kr" rel="noopener">privacy.kisa.or.kr</a></li>
+    <li>Personal Information Dispute Mediation Committee: 1833-6972, <a href="https://www.kopico.go.kr" rel="noopener">www.kopico.go.kr</a></li>
+    <li>Supreme Prosecutors' Office: 1301, <a href="https://www.spo.go.kr" rel="noopener">www.spo.go.kr</a></li>
+    <li>Korean National Police Agency: 182, <a href="https://ecrm.police.go.kr" rel="noopener">ecrm.police.go.kr</a></li>
+  </ul>
+
+  <h2 id="changes">Article 13 Changes to this policy</h2>
+  <p>This policy applies from December 2, 2026. If it changes, we will announce the change on the website at least 7 days before it takes effect (30 days for changes unfavorable to you).</p>
+</main>
+<footer class="legal-footer">
+  <div class="row"><span>© 2026 Masse Labs</span><a href="./">Privacy Policy</a><a href="../../terms/en/">Terms of Service</a><a href="../../index.html">KProof home</a></div>
+</footer>
+</body>
+</html>
