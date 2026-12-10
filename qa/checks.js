@@ -16,7 +16,7 @@ export async function checkSite() {
     for (const width of [360, 390, 768, 1024, 1440]) {
       frame.style.width = width + 'px';
       for (const lang of ['ko', 'en']) {
-        win.setLanguage(lang);
+        doc.querySelector('[data-lang="' + lang + '"]').click();
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const overflow = [...doc.querySelectorAll('body *')].filter(element => {
           const box = element.getBoundingClientRect();
@@ -25,7 +25,15 @@ export async function checkSite() {
         const errors = [];
         if (doc.documentElement.lang !== lang) errors.push('html lang');
         if (!doc.title.includes('KProof')) errors.push('title');
-        if ([...doc.querySelectorAll('[data-i18n]')].some(e => !e.textContent.trim() || e.textContent.includes('undefined'))) errors.push('translation');
+        const copy = win.eval('translations')[lang];
+        for (const element of doc.querySelectorAll('[data-i18n]')) {
+          const expected = copy[element.dataset.i18n]?.replace(/\n/g, ' ');
+          if (element.textContent !== expected) errors.push('translation: ' + element.dataset.i18n);
+        }
+        for (const element of doc.querySelectorAll('[data-i18n-href]')) {
+          if (element.getAttribute('href') !== copy[element.dataset.i18nHref]) errors.push('translated link');
+        }
+        if (doc.querySelector('.header-demo')?.textContent !== copy.demo) errors.push('demo label');
         if ([...doc.querySelectorAll('a[href^="#"]')].some(e => !doc.getElementById(e.hash.slice(1)))) errors.push('anchor');
         if (doc.querySelector('a[href="#"],a[href=""]')) errors.push('placeholder link');
         if (doc.querySelector('link[rel="canonical"]')?.href !== 'https://koreanproof.com/') errors.push('canonical URL');
@@ -81,6 +89,23 @@ export async function checkSite() {
         results.push({width,lang,scrollWidth:doc.documentElement.scrollWidth,overflow,errors});
       }
     }
+    // A stale or missing translation must not stop later content from switching.
+    const missing = doc.createElement('span');
+    missing.dataset.i18n = '__missing_translation_test__';
+    missing.textContent = 'Preserved fallback';
+    doc.querySelector('.site-header').prepend(missing);
+    const missingKeyErrors = [];
+    try {
+      for (const lang of ['en', 'ko']) {
+        win.setLanguage(lang, true);
+        const copy = win.eval('translations')[lang];
+        for (const element of doc.querySelectorAll('main [data-i18n], footer [data-i18n]')) {
+          if (element.textContent !== copy[element.dataset.i18n].replace(/\n/g, ' ')) missingKeyErrors.push(lang + ':' + element.dataset.i18n);
+        }
+        if (missing.textContent !== 'Preserved fallback') missingKeyErrors.push('fallback overwritten');
+      }
+    } finally { missing.remove(); }
+    results.push({width: 1440, lang: 'missing translation', scrollWidth: doc.documentElement.scrollWidth, overflow: [], errors: missingKeyErrors});
     // Native scroll must scrub in both directions without locking the document.
     const story = doc.querySelector('.story');
     const scrollErrors = [];

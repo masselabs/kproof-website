@@ -218,7 +218,7 @@ const translations = {
     "uiViewHistory": "기록에서 보기",
     "sdk": "SDK",
     "source": "소스 코드",
-    "tryDemo": "데모 체험하기",
+    "tryDemo": "데모",
     "demo": "데모"
   },
   "en": {
@@ -437,7 +437,7 @@ const translations = {
     "uiViewHistory": "View in history",
     "sdk": "SDK",
     "source": "Source code",
-    "tryDemo": "Try demo",
+    "tryDemo": "Demo",
     "demo": "Demo"
   }
 };
@@ -455,10 +455,13 @@ function closeMenu(returnFocus = false) {
 function setLanguage(next, announce = false) {
   language = next === "en" ? "en" : "ko";
   const copy = translations[language];
+  // Keep the rest of the page working if cached markup contains a missing key.
+  const translatedValue = key => copy[key] ?? translations.ko[key];
   document.documentElement.lang = language;
   document.title = copy.title;
   document.querySelectorAll("[data-i18n]").forEach(element => {
-    const value = copy[element.dataset.i18n];
+    const value = translatedValue(element.dataset.i18n);
+    if (typeof value !== "string") return;
     const lines = value.split("\n");
     element.replaceChildren();
     lines.forEach((line, index) => {
@@ -466,9 +469,13 @@ function setLanguage(next, announce = false) {
       element.append(document.createTextNode(line));
     });
   });
-  document.querySelectorAll("[data-i18n-href]").forEach(element => element.setAttribute("href", copy[element.dataset.i18nHref]));
-  document.querySelectorAll("[data-i18n-alt]").forEach(element => element.alt = copy[element.dataset.i18nAlt]);
-  document.querySelectorAll("[data-i18n-aria]").forEach(element => element.setAttribute("aria-label", copy[element.dataset.i18nAria]));
+  for (const [attribute, datasetKey] of [["href", "i18nHref"], ["alt", "i18nAlt"], ["aria-label", "i18nAria"]]) {
+    const selector = datasetKey === "i18nAria" ? "[data-i18n-aria]" : `[data-i18n-${attribute}]`;
+    document.querySelectorAll(selector).forEach(element => {
+      const value = translatedValue(element.dataset[datasetKey]);
+      if (typeof value === "string") element.setAttribute(attribute, value);
+    });
+  }
   document.querySelectorAll("[data-lang]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === language)));
   document.querySelector('meta[name="description"]').content = copy.description;
   document.querySelector('meta[property="og:title"]').content = copy.title;
