@@ -45,3 +45,16 @@ a.site-link:hover {text-decoration: none;}
 @media (prefers-reduced-motion: reduce) {
   .action-label, .site-link {transition: none;}
 }
+
+.developer-resources > .demo-resource {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  color: var(--kp-color-white);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .developer-resources > .demo-resource {font-size: 11px;}
+}
