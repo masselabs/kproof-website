@@ -218,6 +218,7 @@ const translations = {
     "uiViewHistory": "기록에서 보기",
     "sdk": "SDK",
     "source": "소스 코드",
+    "tryDemo": "데모 체험하기",
     "demo": "데모"
   },
   "en": {
@@ -436,6 +437,7 @@ const translations = {
     "uiViewHistory": "View in history",
     "sdk": "SDK",
     "source": "Source code",
+    "tryDemo": "Try demo",
     "demo": "Demo"
   }
 };
